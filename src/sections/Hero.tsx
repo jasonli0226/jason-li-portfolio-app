@@ -1,9 +1,10 @@
-import { Github } from 'lucide-react'
+import { BadgeCheck, Github } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import AuroraBackdrop from '../components/AuroraBackdrop'
 import WordReveal, { RiseIn } from '../components/WordReveal'
 import aboutCat from '../assets/about-cat.webp'
 import { profile } from '../data/profile'
+import { dliCredential } from '../data/awards'
 
 export default function Hero() {
   return (
@@ -29,6 +30,12 @@ export default function Hero() {
           <RiseIn delay={0.42}>
             <p className="mt-5 text-xl font-semibold gradient-text gradient-shimmer sm:text-3xl">
               {profile.title}
+            </p>
+          </RiseIn>
+          <RiseIn delay={0.5}>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/50 bg-[var(--accent)]/10 px-3 py-1.5 text-sm font-medium text-[var(--accent)]">
+              <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden />
+              {dliCredential}
             </p>
           </RiseIn>
           <RiseIn delay={0.55}>

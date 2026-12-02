@@ -11,13 +11,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Jason Li – AI Data Architect | Senior Data Scientist' },
+      { title: 'Jason Li – AI & Data Architect | Senior Data Scientist' },
       {
         name: 'description',
         content:
-          'Jason Li is an AI Data Architect with 10+ years designing scalable GenAI and AI/ML data architectures, Agentic AI systems, and MLOps on AWS.',
+          'Jason Li is an AI & Data Architect with 10+ years designing scalable GenAI and AI/ML data architectures, Agentic AI systems, and MLOps on AWS.',
       },
-      { property: 'og:title', content: 'Jason Li – AI Data Architect' },
+      { property: 'og:title', content: 'Jason Li – AI & Data Architect' },
       {
         property: 'og:description',
         content:

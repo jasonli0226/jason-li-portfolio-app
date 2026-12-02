@@ -36,7 +36,7 @@
 ### Hero Section
 
 - Full-width hero with name: **LI KWAN HO JASON**
-- Title: **AI Data Architect | Senior Data Scientist**
+- Title: **AI & Data Architect | Senior Data Scientist**
 - Short summary (copy from CV):
   > I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.
 - Subtitle: Proven in translating business, healthcare, and regulatory priorities into production-ready AI strategies… International collaborator (USA, Europe, Australia).
@@ -111,7 +111,7 @@
 - Smooth scroll navigation
 - “Download CV” button (link to Google Drive or direct PDF)
 - Fully responsive on all devices
-- SEO-friendly meta title: "Jason Li – AI Data Architect | Senior Data Scientist"
+- SEO-friendly meta title: "Jason Li – AI & Data Architect | Senior Data Scientist"
 - Performance: Lighthouse score > 95
 - Clawix project must be the most prominent
 

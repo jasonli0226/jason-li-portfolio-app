@@ -1,7 +1,7 @@
 export const profile = {
   name: 'LI KWAN HO JASON',
   shortName: 'Jason Li',
-  title: 'AI Data Architect | Senior Data Scientist',
+  title: 'AI & Data Architect | Senior Data Scientist',
   summary:
     'I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.',
   about:
