@@ -5,7 +5,7 @@ export type Award = {
 }
 
 export const dliCredential =
-  'Certified Instructor, NVIDIA Deep Learning Institute (DLI)'
+  'Certified Instructor, NVIDIA DLI: Fundamentals of Deep Learning'
 
 export type Publication = {
   title: string
