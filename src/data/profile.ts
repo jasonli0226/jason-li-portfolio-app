@@ -30,15 +30,5 @@ export const profile = {
         },
       ],
     },
-    {
-      school: 'Monash University, Melbourne',
-      degrees: [
-        {
-          level: "Bachelor's Degree",
-          field: 'Psychology and Business',
-          years: '2012',
-        },
-      ],
-    },
   ],
 } as const

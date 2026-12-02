@@ -7,6 +7,12 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: 'Manager, AI and Innovation',
+    company: 'Airport Authority Hong Kong',
+    period: 'Oct 2026 – Present',
+    bullets: [],
+  },
+  {
     role: 'Data Team Lead, Data Scientist',
     company: 'XTRA Sensing Limited',
     period: 'Jan 2024 – Present',

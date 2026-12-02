@@ -32,11 +32,13 @@ export default function Experience() {
                     {role.period}
                   </p>
                 </div>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-soft)]">
-                  {role.bullets.map((b, idx) => (
-                    <li key={idx}>{b}</li>
-                  ))}
-                </ul>
+                {role.bullets.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-soft)]">
+                    {role.bullets.map((b, idx) => (
+                      <li key={idx}>{b}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </FadeIn>
           ))}
