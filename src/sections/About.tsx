@@ -18,8 +18,7 @@ export default function About() {
           </FadeIn>
           <FadeIn delay={100}>
             <div className="space-y-5 text-base leading-relaxed text-[var(--text-soft)] sm:text-lg">
-              <p>{profile.summary}</p>
-              <p>{profile.subtitle}</p>
+              <p>{profile.about}</p>
               <div className="grid gap-3 pt-4 text-sm sm:grid-cols-2">
                 {profile.education.map((school) => (
                   <div key={school.school} className="surface-card p-4">

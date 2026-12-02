@@ -1,7 +1,7 @@
 import { Github } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import AuroraBackdrop from '../components/AuroraBackdrop'
-import FadeIn from '../components/FadeIn'
+import WordReveal, { RiseIn } from '../components/WordReveal'
 import { profile } from '../data/profile'
 
 export default function Hero() {
@@ -11,31 +11,33 @@ export default function Hero() {
       className="relative isolate overflow-hidden px-4 pt-24 pb-20 sm:pt-32 sm:pb-28"
     >
       <AuroraBackdrop />
+      <div
+        aria-hidden
+        className="hero-sweep pointer-events-none absolute inset-0 -z-10"
+      />
       <div className="page-wrap">
-        <FadeIn>
+        <RiseIn>
           <p className="kicker mb-4">Portfolio</p>
-        </FadeIn>
-        <FadeIn delay={100}>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-6xl lg:text-7xl">
-            {profile.name}
-          </h1>
-        </FadeIn>
-        <FadeIn delay={200}>
-          <p className="mt-4 text-lg font-semibold gradient-text sm:text-2xl">
+        </RiseIn>
+        <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-6xl lg:text-7xl">
+          <WordReveal text={profile.name} delay={0.08} />
+        </h1>
+        <RiseIn delay={0.42}>
+          <p className="mt-4 text-lg font-semibold gradient-text gradient-shimmer sm:text-2xl">
             {profile.title}
           </p>
-        </FadeIn>
-        <FadeIn delay={300}>
+        </RiseIn>
+        <RiseIn delay={0.55}>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-[var(--text-soft)] sm:text-lg">
             {profile.summary}
           </p>
-        </FadeIn>
-        <FadeIn delay={400}>
+        </RiseIn>
+        <RiseIn delay={0.68}>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             {profile.subtitle}
           </p>
-        </FadeIn>
-        <FadeIn delay={400}>
+        </RiseIn>
+        <RiseIn delay={0.8}>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <a href="#projects">View Projects</a>
@@ -50,7 +52,7 @@ export default function Hero() {
               </a>
             </Button>
           </div>
-        </FadeIn>
+        </RiseIn>
       </div>
     </section>
   )

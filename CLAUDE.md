@@ -38,7 +38,7 @@
 - Full-width hero with name: **LI KWAN HO JASON**
 - Title: **AI Data Architect | Senior Data Scientist**
 - Short summary (copy from CV):
-  > Results-driven AI Data Architect with 10+ years designing scalable GenAI and AI/ML data architectures for enterprise applications. Expertise in **Agentic AI** (multi-agent orchestration, MCPs), **LLM integration** (RAG, prompt engineering, model governance), multi-modal pipelines, and MLOps on AWS (40% cost reduction).
+  > I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.
 - Subtitle: Proven in translating business, healthcare, and regulatory priorities into production-ready AI strategies… International collaborator (USA, Europe, Australia).
 - Buttons:
   - View Projects
