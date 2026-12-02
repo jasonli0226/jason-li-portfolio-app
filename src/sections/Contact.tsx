@@ -6,10 +6,11 @@ import { profile } from '../data/profile'
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-4 py-20 sm:py-28">
+    <section id="contact" className="px-4 py-14 sm:py-20">
       <div className="page-wrap">
         <SectionHeading
           kicker="Contact"
+          number="07."
           title="Let's talk"
           description="Open to senior AI/data architecture roles, advisory work, and research collaborations."
           align="center"

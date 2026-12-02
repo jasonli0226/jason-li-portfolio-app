@@ -60,9 +60,9 @@ export default function Projects() {
   const compact = projects.filter((p) => !p.featured)
 
   return (
-    <section id="projects" className="px-4 py-20 sm:py-28">
+    <section id="projects" className="px-4 py-14 sm:py-20">
       <div className="page-wrap">
-        <SectionHeading kicker="Projects" title="Featured work" />
+        <SectionHeading kicker="Projects" number="03." title="Featured work" />
 
         <div className="mb-16">
           {flagship && (

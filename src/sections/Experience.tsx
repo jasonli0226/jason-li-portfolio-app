@@ -4,9 +4,13 @@ import { experience } from '../data/experience'
 
 export default function Experience() {
   return (
-    <section id="experience" className="px-4 py-20 sm:py-28">
+    <section id="experience" className="px-4 py-14 sm:py-20">
       <div className="page-wrap">
-        <SectionHeading kicker="Experience" title="Career timeline" />
+        <SectionHeading
+          kicker="Experience"
+          number="02."
+          title="Career timeline"
+        />
         <ol className="relative space-y-8 border-l border-[var(--line)] pl-6 sm:pl-8">
           {experience.map((role, i) => (
             <FadeIn

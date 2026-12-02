@@ -5,9 +5,13 @@ import { awards, publications } from '../data/awards'
 
 export default function Awards() {
   return (
-    <section id="awards" className="px-4 py-20 sm:py-28">
+    <section id="awards" className="px-4 py-14 sm:py-20">
       <div className="page-wrap">
-        <SectionHeading kicker="Awards" title="Recognition & publications" />
+        <SectionHeading
+          kicker="Awards"
+          number="06."
+          title="Recognition & publications"
+        />
         <div className="grid gap-6 md:grid-cols-2">
           <FadeIn>
             <div className="surface-card h-full p-6">
@@ -21,9 +25,21 @@ export default function Awards() {
                 {awards.map((a) => (
                   <li
                     key={a.title}
-                    className="text-sm leading-relaxed text-[var(--text-soft)]"
+                    className={
+                      a.highlight
+                        ? 'rounded-lg border border-[var(--chip-line)] bg-[var(--accent)]/10 px-3 py-2.5 text-sm leading-relaxed text-[var(--text-soft)]'
+                        : 'text-sm leading-relaxed text-[var(--text-soft)]'
+                    }
                   >
-                    <span className="text-[var(--text)]">{a.title}</span>
+                    <span
+                      className={
+                        a.highlight
+                          ? 'font-semibold text-[var(--text)]'
+                          : 'text-[var(--text)]'
+                      }
+                    >
+                      {a.title}
+                    </span>
                     {a.year && (
                       <span className="ml-2 text-[var(--text-muted)]">
                         · {a.year}

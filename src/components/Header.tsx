@@ -5,14 +5,17 @@ import { useScrolled } from '../hooks/useScrolled'
 import ThemeToggle from './ThemeToggle'
 
 const NAV_LINKS = [
-  { href: '#hero', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
+  { href: '#research', label: 'Research' },
   { href: '#awards', label: 'Awards' },
   { href: '#contact', label: 'Contact' },
-]
+].map((link, i) => ({
+  ...link,
+  number: String(i + 1).padStart(2, '0') + '.',
+}))
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -36,13 +39,14 @@ export default function Header() {
           {profile.shortName}
         </a>
 
-        <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <div className="hidden lg:flex items-center gap-7 font-mono text-xs">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className="text-[var(--text-soft)] transition hover:text-[var(--text)]"
             >
+              <span className="mr-1.5 text-[var(--accent)]">{link.number}</span>
               {link.label}
             </a>
           ))}
@@ -78,8 +82,9 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 text-sm font-medium text-[var(--text-soft)] hover:text-[var(--text)]"
+                className="py-3 font-mono text-sm text-[var(--text-soft)] hover:text-[var(--text)]"
               >
+                <span className="mr-2 text-[var(--accent)]">{link.number}</span>
                 {link.label}
               </a>
             ))}
