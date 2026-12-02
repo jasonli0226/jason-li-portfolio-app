@@ -1,13 +1,33 @@
 import type { LucideIcon } from 'lucide-react'
-import { Cloud, Code2, Shield, Sparkles } from 'lucide-react'
+import { BrainCircuit, Cloud, Code2, Shield, Sparkles } from 'lucide-react'
+import { dliCredential } from './awards'
 
 export type SkillCategory = {
   title: string
   icon: LucideIcon
   items: string[]
+  featured?: boolean
+  credential?: string
 }
 
 export const skillCategories: SkillCategory[] = [
+  {
+    title: 'Deep Learning',
+    icon: BrainCircuit,
+    featured: true,
+    credential: dliCredential,
+    items: [
+      'Deep Learning',
+      'CNN',
+      'LSTM',
+      'GAN',
+      'U-Net',
+      'Transformers',
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+    ],
+  },
   {
     title: 'AI Data Architecture & GenAI',
     icon: Sparkles,

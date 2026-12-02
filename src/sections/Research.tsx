@@ -4,9 +4,13 @@ import { research } from '../data/research'
 
 export default function Research() {
   return (
-    <section id="research" className="px-4 py-20 sm:py-28">
+    <section id="research" className="px-4 py-14 sm:py-20">
       <div className="page-wrap">
-        <SectionHeading kicker="Research" title="Academic projects" />
+        <SectionHeading
+          kicker="Research"
+          number="05."
+          title="Academic projects"
+        />
         <div className="grid gap-5 md:grid-cols-3">
           {research.map((r, i) => (
             <FadeIn key={r.title} delay={(i * 100) as 0 | 100 | 200}>

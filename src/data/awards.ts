@@ -1,7 +1,11 @@
 export type Award = {
   title: string
   year?: string
+  highlight?: boolean
 }
+
+export const dliCredential =
+  'Certified Instructor, NVIDIA Deep Learning Institute (DLI)'
 
 export type Publication = {
   title: string
@@ -12,13 +16,13 @@ export type Publication = {
 }
 
 export const awards: Award[] = [
+  { title: dliCredential, highlight: true },
   { title: 'Best Paper Award at NCTA Conference', year: '2024' },
   {
     title: 'Gold Medal – International Exhibition of Inventions of Geneva',
     year: '2024',
   },
   { title: 'Presenter at FCNDT Conference', year: '2024' },
-  { title: 'Certified Instructor, NVIDIA Deep Learning Institute (DLI)' },
   {
     title: 'Recipient of the Academic Performance Award at CUHK',
     year: '2022',
