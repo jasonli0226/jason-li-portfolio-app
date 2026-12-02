@@ -46,11 +46,11 @@
   --radius: 0.625rem;
 
   /* Aurora hero backdrop tokens (light) */
-  --aurora-blob-1: rgba(14, 165, 233, 0.28);   /* sky-blue */
-  --aurora-blob-2: rgba(34, 211, 238, 0.24);   /* cyan */
-  --aurora-blob-3: rgba(99, 102, 241, 0.18);   /* indigo */
-  --aurora-blob-4: rgba(168, 85, 247, 0.14);   /* violet */
-  --aurora-blob-5: rgba(236, 72, 153, 0.12);   /* magenta */
+  --aurora-blob-1: rgba(14, 165, 233, 0.28); /* sky-blue */
+  --aurora-blob-2: rgba(34, 211, 238, 0.24); /* cyan */
+  --aurora-blob-3: rgba(99, 102, 241, 0.18); /* indigo */
+  --aurora-blob-4: rgba(168, 85, 247, 0.14); /* violet */
+  --aurora-blob-5: rgba(236, 72, 153, 0.12); /* magenta */
   --aurora-wash: rgba(255, 255, 255, 0.55);
   --aurora-noise-opacity: 0.035;
 }
@@ -95,11 +95,11 @@
   --ring: oklch(0.62 0.14 220);
 
   /* Aurora hero backdrop tokens (dark) */
-  --aurora-blob-1: rgba(34, 211, 238, 0.38);   /* cyan */
-  --aurora-blob-2: rgba(59, 130, 246, 0.30);   /* blue */
-  --aurora-blob-3: rgba(129, 140, 248, 0.26);  /* indigo */
-  --aurora-blob-4: rgba(168, 85, 247, 0.24);   /* violet */
-  --aurora-blob-5: rgba(236, 72, 153, 0.20);   /* magenta */
+  --aurora-blob-1: rgba(34, 211, 238, 0.38); /* cyan */
+  --aurora-blob-2: rgba(59, 130, 246, 0.3); /* blue */
+  --aurora-blob-3: rgba(129, 140, 248, 0.26); /* indigo */
+  --aurora-blob-4: rgba(168, 85, 247, 0.24); /* violet */
+  --aurora-blob-5: rgba(236, 72, 153, 0.2); /* magenta */
   --aurora-wash: rgba(5, 8, 15, 0.1);
   --aurora-noise-opacity: 0.05;
 }
@@ -221,29 +221,59 @@ body::after {
 
 /* ----- Aurora backdrop ----- */
 @keyframes aurora-drift-a {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(6%, 4%, 0) scale(1.08); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 @keyframes aurora-drift-b {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(-5%, 6%, 0) scale(1.12); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 6%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 @keyframes aurora-drift-c {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(4%, -5%, 0) scale(0.95); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 @keyframes aurora-drift-d {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(-6%, -4%, 0) scale(1.1); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, -4%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 @keyframes aurora-drift-e {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(3%, 5%, 0) scale(1.05); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .aurora-blob {
@@ -294,5 +324,80 @@ a[role='button']:active {
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Preview-only creative motion. Local branch, not for push. */
+.hero-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(125, 211, 252, 0) 42%,
+    rgba(165, 243, 252, 0.38) 50%,
+    rgba(196, 181, 253, 0.28) 56%,
+    transparent 66%
+  );
+  transform: translateX(-60%);
+  animation: hero-sweep 5.5s ease-in-out 0.2s infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes hero-sweep {
+  0% {
+    transform: translateX(-70%) skewX(-12deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  55% {
+    transform: translateX(55%) skewX(-12deg);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(80%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.gradient-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent-2) 28%,
+    #f8fafc 46%,
+    var(--accent-2) 62%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  animation: shimmer-slide 5.5s ease-in-out infinite;
+}
+
+@keyframes shimmer-slide {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.project-shine {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.project-card:hover .project-shine {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sweep,
+  .gradient-shimmer {
+    animation: none;
+  }
+  .hero-sweep {
+    opacity: 0;
   }
 }

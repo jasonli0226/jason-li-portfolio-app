@@ -3,7 +3,9 @@ export const profile = {
   shortName: 'Jason Li',
   title: 'AI Data Architect | Senior Data Scientist',
   summary:
-    'Results-driven AI Data Architect with 10+ years designing scalable GenAI and AI/ML data architectures for enterprise applications. Expertise in Agentic AI (multi-agent orchestration, MCPs), LLM integration (RAG, prompt engineering, model governance), multi-modal pipelines, and MLOps on AWS (40% cost reduction).',
+    'I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.',
+  about:
+    'My recent work is hands-on development. I built jas-agent as a small Go harness for coding agents, Clawix for governed multi-agent runs in Docker, and research-factory, an agent pipeline that turns a research brief into a cited, reviewed proposal. Earlier projects include an end-to-end psychological analysis platform, SkillBench for measuring how agents recover from errors, and ctx for assembling codebase context for coding assistants.',
   subtitle:
     'Proven in translating business, healthcare, and regulatory priorities into production-ready AI strategies, ensuring data quality SLAs, governance, and compliance. International collaborator with experience presenting at global conferences (USA, Europe, Australia).',
   email: 'jasonli772016@gmail.com',
@@ -25,16 +27,6 @@ export const profile = {
           level: "Bachelor's Degree",
           field: 'Information Engineering',
           years: '2017 – 2019',
-        },
-      ],
-    },
-    {
-      school: 'Monash University, Melbourne',
-      degrees: [
-        {
-          level: "Bachelor's Degree",
-          field: 'Psychology and Business',
-          years: '2012',
         },
       ],
     },

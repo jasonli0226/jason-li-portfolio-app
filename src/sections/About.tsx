@@ -1,5 +1,6 @@
 import FadeIn from '../components/FadeIn'
 import SectionHeading from '../components/SectionHeading'
+import aboutCat from '../assets/about-cat.webp'
 import { profile } from '../data/profile'
 
 export default function About() {
@@ -9,17 +10,15 @@ export default function About() {
         <SectionHeading kicker="About" title="Who I am" />
         <div className="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-start">
           <FadeIn>
-            <div
-              aria-hidden
-              className="flex h-48 w-48 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-5xl font-extrabold text-white shadow-lg sm:h-64 sm:w-64"
-            >
-              JL
-            </div>
+            <img
+              src={aboutCat}
+              alt="A cat wearing glasses typing on a laptop, with green matrix-style code in the background"
+              className="aspect-[2/3] w-48 rounded-2xl object-cover shadow-lg sm:w-64"
+            />
           </FadeIn>
           <FadeIn delay={100}>
             <div className="space-y-5 text-base leading-relaxed text-[var(--text-soft)] sm:text-lg">
-              <p>{profile.summary}</p>
-              <p>{profile.subtitle}</p>
+              <p>{profile.about}</p>
               <div className="grid gap-3 pt-4 text-sm sm:grid-cols-2">
                 {profile.education.map((school) => (
                   <div key={school.school} className="surface-card p-4">

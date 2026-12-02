@@ -7,11 +7,17 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: 'Manager, AI and Innovation',
+    company: 'Airport Authority Hong Kong',
+    period: 'Oct 2026 – Present',
+    bullets: [],
+  },
+  {
     role: 'Data Team Lead, Data Scientist',
     company: 'XTRA Sensing Limited',
-    period: 'Jan 2024 – Present',
+    period: 'Jan 2024 – Aug 2026',
     bullets: [
-      'Architected enterprise AI data architecture strategies and scalable MLOps pipelines on AWS for GenAI/AI workloads, processing millions of sensor readings daily; achieved 40% reduction in operational costs while meeting performance SLAs, data quality monitoring, and production scalability requirements.',
+      'Architected enterprise AI data architecture strategies and scalable MLOps pipelines on AWS for GenAI/AI workloads, processing millions of sensor readings daily, while meeting performance SLAs, data quality monitoring, and production scalability requirements.',
       'Designed multi-modal data ingestion and fusion architecture using Transformer-based models for vibration analysis of 16+ high-capacity industrial pumps, collaborating with international teams to enable real-time predictive maintenance for government stakeholders.',
       'Led development of audio-based machine health monitoring solution as a cost-effective alternative to traditional vibration sensors (Gold Medal – International Exhibition of Inventions of Geneva), delivering end-to-end data pipelines in collaboration with overseas teams.',
     ],
