@@ -58,11 +58,11 @@ export default function Hero() {
             </div>
           </RiseIn>
         </div>
-        <RiseIn delay={0.5} className="lg:justify-self-end">
+        <RiseIn delay={0.5} className="justify-self-center lg:justify-self-end">
           <img
             src={aboutCat}
             alt="A cat wearing glasses typing on a laptop, with green matrix-style code in the background"
-            className="aspect-[2/3] w-52 rounded-2xl object-cover shadow-2xl ring-1 ring-[var(--chip-line)] sm:w-64 lg:w-80"
+            className="mx-auto aspect-[2/3] w-64 rounded-2xl object-cover shadow-2xl ring-1 ring-[var(--chip-line)] sm:w-72 lg:mx-0 lg:w-[min(28rem,calc((100svh-9rem)*2/3))]"
           />
         </RiseIn>
       </div>
