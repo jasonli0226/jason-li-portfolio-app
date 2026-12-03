@@ -11,9 +11,8 @@ export const experience: Experience[] = [
     company: 'Airport Authority Hong Kong',
     period: 'Oct 2026 – Present',
     bullets: [
-      'Lead the Data Analytics Team in developing and operating the Enterprise Analytics Platform (EAP) on a bronze, silver, and gold medallion architecture, designing data pipelines that transform operational source data into trusted, curated datasets for analytics, machine learning, and generative and agentic AI use cases.',
-      'Oversee the transition of the enterprise analytics capability from Dataiku to Databricks on Azure and Delta Lake, strengthening data quality, reliability, and software and data engineering practices.',
-      'Lead delivery of data pipelines, analytics solutions, machine learning models, and generative and agentic AI solutions, including reusable delivery patterns that connect trusted enterprise data with Microsoft 365 Copilot, Databricks Genie, AI agents, and service layers such as APIs and MCP.',
+      'Lead the Data Analytics Team in developing and operating the Enterprise Analytics Platform (EAP) on a medallion architecture, turning operational source data into trusted datasets for analytics and AI.',
+      'Oversee delivery of data pipelines, analytics, and AI solutions, including reusable patterns that connect trusted enterprise data to new use cases.',
       'Establish engineering, governance, and production practices across data quality, security, monitoring, CI/CD, automated testing, and AI lifecycle management so analytics and AI solutions can be deployed, evaluated, and supported in production.',
       'Partner with stakeholders across AI & Innovation, IT, and business departments to understand needs, prioritize use cases, and ensure solutions are adopted.',
     ],
