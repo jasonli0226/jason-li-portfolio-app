@@ -10,7 +10,12 @@ export const experience: Experience[] = [
     role: 'Manager, AI and Innovation',
     company: 'Airport Authority Hong Kong',
     period: 'Oct 2026 – Present',
-    bullets: [],
+    bullets: [
+      'Lead the Data Analytics Team in developing and operating the Enterprise Analytics Platform (EAP) on a medallion architecture, turning operational source data into trusted datasets for analytics and AI.',
+      'Oversee delivery of data pipelines, analytics, and AI solutions, including reusable patterns that connect trusted enterprise data to new use cases.',
+      'Establish engineering, governance, and production practices across data quality, security, monitoring, CI/CD, automated testing, and AI lifecycle management so analytics and AI solutions can be deployed, evaluated, and supported in production.',
+      'Partner with stakeholders across AI & Innovation, IT, and business departments to understand needs, prioritize use cases, and ensure solutions are adopted.',
+    ],
   },
   {
     role: 'Data Team Lead, Data Scientist',

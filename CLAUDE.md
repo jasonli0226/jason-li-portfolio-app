@@ -1,59 +1,48 @@
-````markdown
 # CLAUDE.md - Personal Portfolio Website
 
-**Project:** Jason Li – AI Data Architect Portfolio  
-**Tech Stack:** Vite + React + TypeScript + Tailwind CSS + Framer Motion  
-**Deployment:** Github Page  
-**Goal:** Build a modern, fast, professional single-page portfolio website to showcase Jason’s experience as an AI Data Architect. The site should be clean, minimalist, dark/light mode enabled, fully responsive, and highlight his strong Agentic AI, LLM, and GenAI expertise. Link this site in his CV.
+**Project:** Jason Li – AI & Data Architect Portfolio
+**Tech Stack:** TanStack Start SPA, Vite, React, TypeScript, Tailwind CSS, Framer Motion
+**Deployment:** GitHub Pages at https://jasonli0226.github.io/jason-li-portfolio-app/. Production `base` in `vite.config.ts` is `/jason-li-portfolio-app/`; the dev server serves from `/`. Deploy is handled by `.github/workflows/deploy.yml` on push to `main`.
+**Goal:** A modern, fast, professional single-page portfolio that showcases Jason’s work as an AI & Data Architect. The site should stay clean, minimalist, dark/light mode enabled, fully responsive, and highlight Agentic AI, LLM, and GenAI work.
 
-## 1. Project Setup Requirements
+Public copy constraints: do not mention Monash University, climan, or a 40% cost reduction. Do not claim the team enables AI but does not own every use case.
 
-- Use `npm create vite@latest jason-li-portfolio -- --template react-ts`
-- Install Tailwind CSS (`npm install -D tailwindcss postcss autoprefixer` + `npx tailwindcss init -p`)
-- Install shadcn-ui
-- Additional packages:
-  ```bash
-  npm install framer-motion lucide-react
-  npm install -D @types/node
-  ```
-````
+## 1. Project Setup
 
-- Use modern React patterns (functional components, hooks, TypeScript).
-- Project must be fully responsive (mobile-first).
+This is an existing TanStack Start SPA (not a greenfield Vite-only app). Keep the current stack and GitHub Pages deploy. Use modern React patterns (functional components, hooks, TypeScript). The project must stay fully responsive (mobile-first).
 
 ## 2. Design & UI/UX Guidelines
 
 - **Theme:** Modern tech aesthetic – clean, minimalist, professional.
 - **Color Palette:** Dark mode default (deep navy/black background with cyan/blue accents). Light mode supported.
-- **Typography:** Clean sans-serif (Inter or system sans). Large, bold headings.
+- **Typography:** Inter (or system sans). Large, bold headings.
 - **Animations:** Subtle Framer Motion scroll animations (fade-in, slide-up on sections).
-- **Navbar:** Sticky, transparent on scroll, logo on left, menu items (Home, About, Experience, Projects, Skills, Awards, Contact), dark/light toggle, “Download CV” button.
+- **Navbar:** Sticky, transparent until scroll, short name on the left, numbered menu items (About, Experience, Projects, Skills, Research, Awards, Contact), GitHub link, and a dark/light toggle. There is no “Download CV” button until a PDF exists in the repo.
 - **Mobile:** Hamburger menu.
 - **Overall Feel:** Fast, scannable, premium – like a senior tech leader’s portfolio.
 
 ## 3. Page Sections (Single Page Application)
 
+Copy lives in `src/data/*`. Keep the live title, DLI credential, and section wording unless a change is explicitly requested.
+
 ### Hero Section
 
 - Full-width hero with name: **LI KWAN HO JASON**
 - Title: **AI & Data Architect | Senior Data Scientist**
-- Short summary (copy from CV):
+- Credential badge (shared constant `dliCredential` in `src/data/awards.ts`): **Certified Instructor, NVIDIA DLI: Fundamentals of Deep Learning**
+- Short summary (from `src/data/profile.ts`):
   > I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.
-- Subtitle: Proven in translating business, healthcare, and regulatory priorities into production-ready AI strategies… International collaborator (USA, Europe, Australia).
-- Buttons:
-  - View Projects
-  - Download CV (link to latest PDF)
-  - Contact Me
-- Subtle background: tech gradient or very faint grid pattern.
+- Portrait: the cat image in `src/assets/about-cat.webp` (not a personal headshot).
+- Buttons: View Projects, Contact Me, and GitHub. Do not add a “Download CV” button until a PDF exists.
 
 ### About Me
 
-- Professional headshot (placeholder for now).
-- Short bio paragraph (reuse CV summary + add international experience).
+- Short bio paragraph from `profile.about`.
+- Education card for Chinese University of Hong Kong (MSc and Bachelor’s in Information Engineering).
 
 ### Skills
 
-- Exactly match the grouped skills from the CV:
+- Grouped skill cards from `src/data/skills.ts`, including the featured **Deep Learning** card with the DLI credential, plus:
   - **AI Data Architecture & GenAI**
   - **MLOps & Cloud Infrastructure**
   - **Data Governance & Enterprise**
@@ -62,96 +51,59 @@
 
 ### Experience
 
-- Vertical timeline format.
-- Show the three roles in order (most recent first):
-  1. Data Team Lead, Data Scientist – XTRA Sensing Limited (Jan 2024 – Present)
-  2. Deputy General Manager, Data Scientist – Tecky Academy (Jul 2019 – Dec 2023)
-  3. Business Intelligence Analyst, Programmer – Myndar Co. (Jul 2015 – Jul 2019)
-- Include 2–3 strongest bullets per role (copy from final CV).
+- Vertical timeline format, most recent first. Four roles:
+  1. Manager, AI and Innovation – Airport Authority Hong Kong (Oct 2026 – Present)
+  2. Data Team Lead, Data Scientist – XTRA Sensing Limited (Jan 2024 – Aug 2026)
+  3. Deputy General Manager, Data Scientist – Tecky Academy (Jul 2019 – Dec 2023)
+  4. Business Intelligence Analyst, Programmer – Myndar Co. (Jul 2015 – Jul 2019)
+- Airport Authority Hong Kong bullets (current role, present tense):
+  - Lead the Data Analytics Team in developing and operating the Enterprise Analytics Platform (EAP) on a medallion architecture, turning operational source data into trusted datasets for analytics and AI.
+  - Oversee delivery of data pipelines, analytics, and AI solutions, including reusable patterns that connect trusted enterprise data to new use cases.
+  - Establish engineering, governance, and production practices across data quality, security, monitoring, CI/CD, automated testing, and AI lifecycle management so analytics and AI solutions can be deployed, evaluated, and supported in production.
+  - Partner with stakeholders across AI & Innovation, IT, and business departments to understand needs, prioritize use cases, and ensure solutions are adopted.
+- Keep the existing bullets for the earlier three roles unless a change is explicitly requested.
 
-### Projects (Featured + All Projects)
+### Projects, Research, Awards
 
-- Two main categories with headings:
-
-  **LLM, Agentic & Autonomous AI**
-  - **Clawix: Open-Source Self-Hosted Multi-Agent AI Orchestration Platform**  
-    GitHub: https://github.com/ClawixAI/clawix  
-    (Use the three detailed bullets from the final CV)
-  - **EAI-Powered Psychological Analysis Platform for Video Consultation Sessions** (Health-Tech) – use both bullets
-  - **Sales Data Chatbot for Restaurant Using Catering LLM on Telegram**
-
-  **AIoT & Predictive Maintenance**
-  - **Analysis of Industrial Machine Vibration Using Multi-Modal Data Fusion and Transformer** (Best Paper Award – Euro Academic Conference)
-  - **LUCID: Resolving Attribution Diffusion in Explainable AI for PCA-Reduced Feature Spaces** (HKIE Paper 2026)
-
-- Each project card must include:
-  - Title
-  - Short description
-  - Tech stack badges
-  - GitHub link (especially prominent for Clawix)
-  - “View Details” modal or expand if possible
-
-### Research Projects
-
-- Show the three research projects (Multivariate Time Series, Data In-painting, Image Captioning) in a smaller grid.
-
-### Awards & Publications
-
-- Clean cards/grid with all awards and the two publications from the CV.
+- Project, research, award, and publication copy lives in `src/data/projects.ts`, `src/data/research.ts`, and `src/data/awards.ts`.
+- Clawix should remain a prominent project.
+- Awards include the DLI credential as a highlight, plus the other awards and two publications already on the site.
 
 ### Contact
 
-- Email, LinkedIn, GitHub links
-- Simple contact form (optional – can use Formspree or just email link)
-- Footer with copyright and social icons
+- Email, LinkedIn, and GitHub links.
+- Leave the Contact line about being open to senior AI/data architecture roles unchanged unless a change is explicitly requested.
+- Footer with copyright and social icons.
 
 ## 4. Must-Have Features
 
 - Dark / Light mode toggle (saved in localStorage)
 - Smooth scroll navigation
-- “Download CV” button (link to Google Drive or direct PDF)
 - Fully responsive on all devices
 - SEO-friendly meta title: "Jason Li – AI & Data Architect | Senior Data Scientist"
+- Open Graph and Twitter tags with an absolute `og:image` (1200×630, `public/og-image.png`), `og:url`, canonical link, and favicon link that include the Pages origin and `/jason-li-portfolio-app/` base
 - Performance: Lighthouse score > 95
 - Clawix project must be the most prominent
+- A “Download CV” button is a later item, only after a PDF exists in the repo
 
-## 5. Folder Structure Suggestion
+## 5. Folder Structure
 
 ```
 src/
-├── components/
-│   ├── ui/        ← folder for shadcn components
-│   ├── navbar.ts
-│   ├── hero.tsx
-│   ├── about.tsx
-│   ├── skills.tsx
-│   ├── experience.tsx
-│   ├── projects.tsx
-│   ├── awards.tsx
-│   └── contact.tsx
-├── sections/
-├── data/          ← put all CV content as JSON or TS objects here
-├── utils/
+├── components/   # Header, Footer, shared UI, shadcn primitives in ui/
+├── sections/     # Hero, About, Experience, Projects, Skills, Research, Awards, Contact
+├── data/         # All public copy as TypeScript modules
 ├── assets/
-└── App.tsx
+├── routes/       # TanStack file-based routing (__root.tsx, index.tsx)
+└── styles.css
 ```
 
 ## 6. Content Source
 
-Use the **exact text** from the final CV I provided in the previous message (the one with Clawix updated). All experience bullets, project descriptions, awards, etc. should be copied verbatim.
+Edit copy in `src/data/*`. Do not invent new public claims, and do not regress the live title or DLI credential wording.
 
 ## 7. Deployment
 
-- Deploy to Vercel (auto-detect Vite).
-- Final URL should be clean (e.g. jasonli.dev or jason-li-portfolio.vercel.app).
-- Add to CV header: `Portfolio: https://your-domain.vercel.app`
-
----
-
-**Remarks**
-
-1. Generate the complete project using the above spec.
-2. Make it look premium and senior-level (no childish animations).
-3. Prioritize Clawix as the hero project.
-4. Use Tailwind classes heavily.
-5. Make sure the site is beautiful on mobile.
+- Deploy to GitHub Pages, not Vercel.
+- Live URL: https://jasonli0226.github.io/jason-li-portfolio-app/
+- Production base path: `/jason-li-portfolio-app/`

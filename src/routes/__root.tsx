@@ -6,6 +6,10 @@ import appCss from '../styles.css?url'
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark')?stored:'dark';var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(mode);root.setAttribute('data-theme',mode);root.style.colorScheme=mode;}catch(e){document.documentElement.classList.add('dark');}})();`
 
+const SITE_URL = 'https://jasonli0226.github.io/jason-li-portfolio-app/'
+const OG_IMAGE_URL = `${SITE_URL}og-image.png`
+const OG_IMAGE_ALT = 'Jason Li — AI & Data Architect | Senior Data Scientist'
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -24,8 +28,19 @@ export const Route = createRootRoute({
           'Portfolio of Jason Li — Agentic AI, LLM integration, multi-modal pipelines, and enterprise MLOps.',
       },
       { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: SITE_URL },
+      { property: 'og:image', content: OG_IMAGE_URL },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: OG_IMAGE_ALT },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: OG_IMAGE_URL },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'canonical', href: SITE_URL },
+      { rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.ico` },
+    ],
   }),
   shellComponent: RootDocument,
 })
