@@ -401,3 +401,18 @@ a[role='button']:active {
     opacity: 0;
   }
 }
+
+/* Compact spacing when existing portfolio sections render inside the 3D drawer */
+.diorama-drawer-content section {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.diorama-drawer-content .page-wrap {
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.diorama-drawer-content #projects .grid {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}

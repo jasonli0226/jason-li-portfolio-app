@@ -1,6 +1,7 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import { ViewModeProvider, useViewMode } from '../context/ViewModeContext'
 
 import appCss from '../styles.css?url'
 
@@ -45,6 +46,22 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 })
 
+function AppShell({ children }: { children: React.ReactNode }) {
+  const { viewMode } = useViewMode()
+
+  if (viewMode === '3d') {
+    return <>{children}</>
+  }
+
+  return (
+    <>
+      <Header />
+      {children}
+      <Footer />
+    </>
+  )
+}
+
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -53,9 +70,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased">
-        <Header />
-        {children}
-        <Footer />
+        <ViewModeProvider>
+          <AppShell>{children}</AppShell>
+        </ViewModeProvider>
         <Scripts />
       </body>
     </html>

@@ -1,5 +1,6 @@
-import { Github, Menu, X } from 'lucide-react'
+import { Box, Github, Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { useViewMode } from '../context/ViewModeContext'
 import { profile } from '../data/profile'
 import { useScrolled } from '../hooks/useScrolled'
 import ThemeToggle from './ThemeToggle'
@@ -20,6 +21,7 @@ const NAV_LINKS = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const scrolled = useScrolled(40)
+  const { setViewMode, webglSupported } = useViewMode()
 
   return (
     <header
@@ -53,6 +55,17 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2">
+          {webglSupported && (
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              aria-label="Switch to 3D Lab view"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 font-mono text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] hover:bg-[var(--link-bg-hover)]"
+            >
+              <Box size={14} aria-hidden />
+              <span>3D Lab</span>
+            </button>
+          )}
           <a
             href={profile.links.github}
             target="_blank"
