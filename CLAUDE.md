@@ -31,7 +31,7 @@ Copy lives in `src/data/*`. Keep the live title, DLI credential, and section wor
 - Title: **AI & Data Architect | Senior Data Scientist**
 - Credential badge (shared constant `dliCredential` in `src/data/awards.ts`): **Certified Instructor, NVIDIA DLI: Fundamentals of Deep Learning**
 - Short summary (from `src/data/profile.ts`):
-  > I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.
+  > I build AI agents, evaluation harnesses, and developer tools. My current focus is jas-agent, a fast coding-agent harness in Go with inline chat, OS sandboxing, and JSONL receipts for CI — alongside Clawix for isolated multi-agent swarms in Docker, harness-forge for paired skill evals, and mocksmith for schema-driven synthetic data and anonymization in Rust.
 - Portrait: the cat image in `src/assets/about-cat.webp` (not a personal headshot).
 - Buttons: View Projects, Contact Me, and GitHub. Do not add a “Download CV” button until a PDF exists.
 
@@ -66,7 +66,7 @@ Copy lives in `src/data/*`. Keep the live title, DLI credential, and section wor
 ### Projects, Research, Awards
 
 - Project, research, award, and publication copy lives in `src/data/projects.ts`, `src/data/research.ts`, and `src/data/awards.ts`.
-- Clawix should remain a prominent project.
+- `jas-agent` (current focus) and `Clawix` should remain prominent featured projects.
 - Awards include the DLI credential as a highlight, plus the other awards and two publications already on the site.
 
 ### Contact
@@ -83,7 +83,7 @@ Copy lives in `src/data/*`. Keep the live title, DLI credential, and section wor
 - SEO-friendly meta title: "Jason Li – AI & Data Architect | Senior Data Scientist"
 - Open Graph and Twitter tags with an absolute `og:image` (1200×630, `public/og-image.png`), `og:url`, canonical link, and favicon link that include the Pages origin and `/jason-li-portfolio-app/` base
 - Performance: Lighthouse score > 95
-- Clawix project must be the most prominent
+- `jas-agent` (current focus) and `Clawix` remain prominent featured projects
 - A “Download CV” button is a later item, only after a PDF exists in the repo
 
 ## 5. Folder Structure

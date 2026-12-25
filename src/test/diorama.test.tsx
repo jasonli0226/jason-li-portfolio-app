@@ -188,6 +188,9 @@ describe('StationDrawer', () => {
     const dialog = screen.getByRole('dialog')
     expect(dialog).toBeInTheDocument()
     expect(
+      screen.getByRole('heading', { name: /jas-agent:/i }),
+    ).toBeInTheDocument()
+    expect(
       screen.getByRole('heading', { name: /Clawix:/i }),
     ).toBeInTheDocument()
     expect(dialog.contains(document.activeElement)).toBe(true)

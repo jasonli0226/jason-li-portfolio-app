@@ -3,9 +3,9 @@ export const profile = {
   shortName: 'Jason Li',
   title: 'AI & Data Architect | Senior Data Scientist',
   summary:
-    'I build AI agents and developer tools, from coding-agent harnesses to multi-agent platforms. Recent projects include jas-agent, a tiny coding-agent harness in Go; Clawix, a self-hosted platform that runs agent swarms in isolated Docker containers; and pi-slides-skill, a skill for research-backed, animated web slide decks.',
+    'I build AI agents, evaluation harnesses, and developer tools. My current focus is jas-agent, a fast coding-agent harness in Go with inline chat, OS sandboxing, and JSONL receipts for CI — alongside Clawix for isolated multi-agent swarms in Docker, harness-forge for paired skill evals, and mocksmith for schema-driven synthetic data and anonymization in Rust.',
   about:
-    'My recent work is hands-on development. I built jas-agent as a small Go harness for coding agents, Clawix for governed multi-agent runs in Docker, and research-factory, an agent pipeline that turns a research brief into a cited, reviewed proposal. Earlier projects include an end-to-end psychological analysis platform, SkillBench for measuring how agents recover from errors, and ctx for assembling codebase context for coding assistants.',
+    'My recent work is hands-on AI systems engineering. I am actively developing jas-agent as a single-binary Go harness for interactive and headless coding agents, alongside Clawix for governed multi-agent runs in Docker, harness-forge for sandboxed skill evaluation, mocksmith in Rust for referentially-consistent synthetic data and anonymization, and rag-playground for 5-way RAG benchmarking. Earlier projects include research-factory for cited proposals, an end-to-end psychological analysis platform, SkillBench for agent error recovery, and ctx for codebase context assembly.',
   email: 'jasonli772016@gmail.com',
   phone: '+852-6134-1504',
   links: {
