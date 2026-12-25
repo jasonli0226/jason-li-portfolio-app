@@ -31,7 +31,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '1',
     label: 'Projects & Workstation',
     shortLabel: 'Projects',
-    tagline: 'Clawix swarms, jas-agent & coding cat desk',
+    tagline: 'jas-agent, Clawix, harness-forge & mocksmith',
     accent: '#22d3ee',
     cameraPosition: [2.4, 3.1, 3.2],
     cameraTarget: [-1.15, 1.45, -1.65],
