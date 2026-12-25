@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#13112a"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="jl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded dark tile with cyan-violet gradient border -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="url(#stroke)" stroke-width="2.5"/>
+
+  <!-- Geometric J -->
+  <path
+    d="M 27 18 L 27 38 C 27 43.5 23 47 17.5 47 C 14.5 47 12.2 46 10.8 44.6 L 14 40.5 C 15 41.4 16.1 42 17.4 42 C 19.9 42 21.4 40.3 21.4 37.5 L 21.4 18 Z"
+    fill="url(#jl)"
+  />
+
+  <!-- Geometric L -->
+  <path
+    d="M 34 18 L 39.8 18 L 39.8 41.2 L 51.5 41.2 L 51.5 46.5 L 34 46.5 Z"
+    fill="url(#jl)"
+  />
+
+  <!-- Subtle glowing status dot -->
+  <circle cx="50" cy="15" r="3.5" fill="#22d3ee"/>
+</svg>

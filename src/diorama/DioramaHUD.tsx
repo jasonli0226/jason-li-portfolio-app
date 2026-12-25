@@ -2,13 +2,18 @@ import {
   BadgeCheck,
   BookOpenText,
   Github,
+  Keyboard,
   RotateCcw,
 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import ThemeToggle from '../components/ThemeToggle'
 import { dliCredential } from '../data/awards'
 import { profile } from '../data/profile'
+import { projects } from '../data/projects'
 import type { StationId } from './stations'
 import { STATIONS } from './stations'
+
+const KEYCAPS_STORAGE_KEY = 'portfolio-show-keycaps'
 
 type DioramaHUDProps = {
   activeStation: StationId | null
@@ -27,11 +32,34 @@ export default function DioramaHUD({
   onResetCamera,
   onSwitchToClassic,
 }: DioramaHUDProps) {
+  const [showKeycaps, setShowKeycaps] = useState(true)
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(KEYCAPS_STORAGE_KEY)
+      if (stored === 'false') setShowKeycaps(false)
+    } catch {
+      // Ignore storage read errors in restricted browsing contexts.
+    }
+  }, [])
+
+  function toggleKeycaps() {
+    setShowKeycaps((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem(KEYCAPS_STORAGE_KEY, String(next))
+      } catch {
+        // Ignore storage write errors in restricted browsing contexts.
+      }
+      return next
+    })
+  }
+
   return (
     <div className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-3 sm:p-5">
       {/* Top Bar */}
       <div className="flex items-start justify-between gap-3">
-        {/* Identity badge */}
+        {/* Identity badge + first-sight proof strip */}
         <div className="pointer-events-auto max-w-md rounded-2xl border border-[var(--line)] bg-[var(--header-bg)]/90 px-4 py-3 shadow-xl backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]" />
@@ -49,6 +77,18 @@ export default function DioramaHUD({
             <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>{dliCredential}</span>
           </p>
+          <div
+            aria-label="Career highlights"
+            className="mt-2 hidden flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--line)] pt-2 font-mono text-[10.5px] text-[var(--text-soft)] sm:flex"
+          >
+            <span>10+ yrs</span>
+            <span aria-hidden>·</span>
+            <span>{projects.length} projects</span>
+            <span aria-hidden>·</span>
+            <span>Geneva Gold</span>
+            <span aria-hidden>·</span>
+            <span>NCTA Best Paper</span>
+          </div>
         </div>
 
         {/* Right controls */}
@@ -89,7 +129,9 @@ export default function DioramaHUD({
       {/* Bottom Dock */}
       <div className="flex flex-col items-center gap-2">
         <p className="hidden rounded-full border border-[var(--line)] bg-[var(--header-bg)]/75 px-3 py-1 font-mono text-[11px] text-[var(--text-soft)] backdrop-blur-md md:block">
-          Drag to orbit · Scroll to zoom · Click any room object or press 1–6
+          {showKeycaps
+            ? 'Drag to orbit · Scroll to zoom · Click any room object or press 1–6'
+            : 'Drag to orbit · Scroll to zoom · Click any room object'}
         </p>
 
         <nav
@@ -107,6 +149,7 @@ export default function DioramaHUD({
                 onMouseEnter={() => onHoverStation(station.id)}
                 onMouseLeave={() => onHoverStation(null)}
                 aria-pressed={isActive}
+                title={`${station.label} — ${station.stat} (Press ${station.shortcut})`}
                 className={
                   'flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-xs font-medium transition ' +
                   (isActive
@@ -116,6 +159,14 @@ export default function DioramaHUD({
                       : 'text-[var(--text-soft)] hover:bg-[var(--surface-strong)] hover:text-[var(--text)]')
                 }
               >
+                {showKeycaps && (
+                  <kbd
+                    aria-hidden="true"
+                    className="hidden h-5 min-w-5 items-center justify-center rounded-md border border-[var(--line)] border-b-2 bg-[var(--bg-base)]/90 px-1 font-mono text-[10px] font-bold leading-none text-[var(--text-soft)] shadow-[0_1px_0_var(--line)] lg:inline-flex"
+                  >
+                    {station.shortcut}
+                  </kbd>
+                )}
                 <span
                   className="inline-block h-2 w-2 rounded-full"
                   style={{
@@ -124,12 +175,38 @@ export default function DioramaHUD({
                   }}
                 />
                 <span>{station.shortLabel}</span>
-                <span className="hidden text-[10px] opacity-55 lg:inline">
-                  {station.shortcut}
-                </span>
               </button>
             )
           })}
+
+          <div
+            aria-hidden
+            className="mx-0.5 hidden h-5 w-px bg-[var(--line)] lg:block"
+          />
+
+          <button
+            type="button"
+            onClick={toggleKeycaps}
+            aria-pressed={showKeycaps}
+            aria-label={
+              showKeycaps
+                ? 'Hide keyboard shortcut keycaps'
+                : 'Show keyboard shortcut keycaps'
+            }
+            title={
+              showKeycaps
+                ? 'Hide keyboard shortcut keycaps'
+                : 'Show keyboard shortcut keycaps'
+            }
+            className={
+              'hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl transition lg:inline-flex ' +
+              (showKeycaps
+                ? 'text-[var(--accent)] hover:bg-[var(--surface-strong)]'
+                : 'text-[var(--text-muted)] hover:bg-[var(--surface-strong)] hover:text-[var(--text)]')
+            }
+          >
+            <Keyboard size={15} />
+          </button>
         </nav>
       </div>
     </div>

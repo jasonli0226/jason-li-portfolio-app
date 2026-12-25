@@ -167,6 +167,17 @@ describe('DioramaHUD', () => {
 
     expect(screen.getByText(profile.name)).toBeInTheDocument()
     expect(screen.getByText(dliCredential)).toBeInTheDocument()
+    expect(screen.getByLabelText('Career highlights')).toBeInTheDocument()
+
+    // Toggle keyboard shortcut keycaps off and verify persistence
+    const keycapToggle = screen.getByRole('button', {
+      name: /Hide keyboard shortcut keycaps/i,
+    })
+    fireEvent.click(keycapToggle)
+    expect(window.localStorage.getItem('portfolio-show-keycaps')).toBe('false')
+    expect(
+      screen.getByRole('button', { name: /Show keyboard shortcut keycaps/i }),
+    ).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Skills/i }))
     expect(onSelect).toHaveBeenCalledWith('skills')

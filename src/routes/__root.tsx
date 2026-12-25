@@ -40,7 +40,20 @@ export const Route = createRootRoute({
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'canonical', href: SITE_URL },
-      { rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.ico` },
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${import.meta.env.BASE_URL}favicon.svg`,
+      },
+      {
+        rel: 'icon',
+        sizes: '32x32',
+        href: `${import.meta.env.BASE_URL}favicon.ico`,
+      },
+      {
+        rel: 'apple-touch-icon',
+        href: `${import.meta.env.BASE_URL}logo192.png`,
+      },
     ],
   }),
   shellComponent: RootDocument,

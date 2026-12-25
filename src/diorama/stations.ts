@@ -1,3 +1,7 @@
+import { awards, publications } from '../data/awards'
+import { projects } from '../data/projects'
+import { skillCategories } from '../data/skills'
+
 export type StationId =
   | 'projects'
   | 'skills'
@@ -13,12 +17,17 @@ export type StationConfig = {
   shortcut: string
   label: string
   shortLabel: string
+  stat: string
   tagline: string
   accent: string
   cameraPosition: Vec3
   cameraTarget: Vec3
   labelAnchor: Vec3
 }
+
+const TOTAL_UNIQUE_SKILLS = new Set(skillCategories.flatMap((c) => c.items))
+  .size
+const TOTAL_AWARDS_AND_PAPERS = awards.length + publications.length
 
 export const OVERVIEW_CAMERA = {
   position: [10.4, 8.2, 10.4] as Vec3,
@@ -31,6 +40,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '1',
     label: 'Projects & Workstation',
     shortLabel: 'Projects',
+    stat: `${projects.length} builds`,
     tagline: 'jas-agent, Clawix, harness-forge & mocksmith',
     accent: '#22d3ee',
     cameraPosition: [2.4, 3.1, 3.2],
@@ -42,6 +52,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '2',
     label: 'Skills & MLOps Rack',
     shortLabel: 'Skills',
+    stat: `${TOTAL_UNIQUE_SKILLS} skills`,
     tagline: 'Docker swarms, AWS MLOps & Deep Learning stack',
     accent: '#a855f7',
     cameraPosition: [1.4, 3.3, 4.0],
@@ -53,6 +64,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '3',
     label: 'Experience & HK Skyline',
     shortLabel: 'Experience',
+    stat: '10+ yrs',
     tagline: 'AAHK → XTRA Sensing → Tecky → Myndar',
     accent: '#38bdf8',
     cameraPosition: [2.8, 3.3, 2.5],
@@ -64,6 +76,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '4',
     label: 'Research & Awards',
     shortLabel: 'Research',
+    stat: `${publications.length} papers · ${TOTAL_AWARDS_AND_PAPERS} honors`,
     tagline: 'Geneva Gold, NVIDIA DLI, META & LUCID papers',
     accent: '#f59e0b',
     cameraPosition: [2.9, 3.2, 2.2],
@@ -75,6 +88,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '5',
     label: 'About & CUHK Corner',
     shortLabel: 'About',
+    stat: 'CUHK BSc & MSc',
     tagline: 'Background, CUHK Information Engineering & lab',
     accent: '#34d399',
     cameraPosition: [3.6, 3.0, 4.9],
@@ -86,6 +100,7 @@ export const STATIONS: readonly StationConfig[] = [
     shortcut: '6',
     label: 'Contact Intercom',
     shortLabel: 'Contact',
+    stat: 'Hong Kong',
     tagline: 'Email, LinkedIn & GitHub',
     accent: '#f472b6',
     cameraPosition: [4.8, 2.7, 3.9],
