@@ -389,7 +389,11 @@ export class DioramaEngine {
 
   public setDrawerOpen(open: boolean): void {
     this.drawerPaused = open
-    if (!open) {
+    if (open) {
+      if (this.tween === null) {
+        this.stopLoop()
+      }
+    } else {
       this.ensureLoop()
     }
   }
