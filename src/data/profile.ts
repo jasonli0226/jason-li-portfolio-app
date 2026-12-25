@@ -7,7 +7,6 @@ export const profile = {
   about:
     'My recent work is hands-on AI systems engineering. I am actively developing jas-agent as a single-binary Go harness for interactive and headless coding agents, alongside Clawix for governed multi-agent runs in Docker, harness-forge for sandboxed skill evaluation, mocksmith in Rust for referentially-consistent synthetic data and anonymization, and rag-playground for 5-way RAG benchmarking. Earlier projects include research-factory for cited proposals, an end-to-end psychological analysis platform, SkillBench for agent error recovery, and ctx for codebase context assembly.',
   email: 'jasonli772016@gmail.com',
-  phone: '+852-6134-1504',
   links: {
     github: 'https://github.com/jasonli0226',
     linkedin: 'https://www.linkedin.com/in/jason-li-1b5a9a27a',

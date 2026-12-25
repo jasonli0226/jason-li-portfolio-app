@@ -67,7 +67,7 @@ export const projects: Project[] = [
       'Runs the same questions through naive, reranking, hybrid RRF, GraphRAG, and agentic retrieval side by side over 15 deep-learning papers with gold-evidence scoring and a local UI.',
     badges: ['Python', 'pgvector', 'BM25', 'GraphRAG', 'RAG'],
     bullets: [
-      'Side-by-side comparison of five retrieval patterns over a shared corpus of 15 arXiv deep-learning papers with gold-evidence evaluation and a local interactive UI.',
+      'Implements pgvector dense indexing, cross-encoder reranking, BM25 + Reciprocal Rank Fusion, entity-graph neighborhood traversal, and a multi-hop agentic controller with a shared gold-evidence scoring harness.',
     ],
   },
   {
