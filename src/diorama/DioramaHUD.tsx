@@ -124,9 +124,12 @@ export default function DioramaHUD({
                   }}
                 />
                 <span>{station.shortLabel}</span>
-                <span className="hidden text-[10px] opacity-55 lg:inline">
+                <kbd
+                  aria-hidden="true"
+                  className="hidden rounded border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] leading-none opacity-70 lg:inline-block"
+                >
                   {station.shortcut}
-                </span>
+                </kbd>
               </button>
             )
           })}

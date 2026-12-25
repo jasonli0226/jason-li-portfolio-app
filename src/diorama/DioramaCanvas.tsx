@@ -125,9 +125,6 @@ export default function DioramaCanvas({
                 }}
               />
               <span>{station.shortLabel}</span>
-              <span className="hidden text-[10px] opacity-60 sm:inline">
-                [{station.shortcut}]
-              </span>
             </button>
           )
         })}
