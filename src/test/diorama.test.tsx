@@ -147,6 +147,39 @@ describe('ViewModeProvider', () => {
     expect(screen.getByTestId('mode').textContent).toBe('classic')
     expect(screen.getByTestId('reason').textContent).toBe('reduced-motion')
   })
+
+  it('falls back to classic when navigator.connection.saveData is enabled', () => {
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean }
+    }
+    const originalConnection = nav.connection
+    Object.defineProperty(nav, 'connection', {
+      configurable: true,
+      value: { saveData: true },
+    })
+
+    try {
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+        {} as never,
+      )
+      window.matchMedia = vi.fn().mockReturnValue({
+        matches: false,
+      })
+
+      render(
+        <ViewModeProvider>
+          <ViewModeProbe />
+        </ViewModeProvider>,
+      )
+      expect(screen.getByTestId('mode').textContent).toBe('classic')
+      expect(screen.getByTestId('reason').textContent).toBe('save-data')
+    } finally {
+      Object.defineProperty(nav, 'connection', {
+        configurable: true,
+        value: originalConnection,
+      })
+    }
+  })
 })
 
 describe('DioramaHUD', () => {
@@ -208,5 +241,31 @@ describe('StationDrawer', () => {
 
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(document.activeElement).toBe(trigger)
+  })
+
+  it('traps Tab and Shift+Tab focus within the open dialog', () => {
+    render(<DrawerHarness />)
+    fireEvent.click(screen.getByRole('button', { name: 'Open Projects' }))
+
+    const dialog = screen.getByRole('dialog')
+    const focusables = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    )
+    expect(focusables.length).toBeGreaterThan(2)
+
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+
+    // Shift+Tab on first focusable wraps to last
+    first.focus()
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(last)
+
+    // Tab on last focusable wraps to first
+    fireEvent.keyDown(window, { key: 'Tab' })
+    expect(document.activeElement).toBe(first)
+    expect(dialog.contains(document.activeElement)).toBe(true)
   })
 })
