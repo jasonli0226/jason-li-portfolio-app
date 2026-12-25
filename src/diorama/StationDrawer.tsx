@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import About from '../sections/About'
 import Awards from '../sections/Awards'
 import Contact from '../sections/Contact'
@@ -10,6 +10,9 @@ import Research from '../sections/Research'
 import Skills from '../sections/Skills'
 import type { StationId } from './stations'
 import { STATIONS, STATION_BY_ID } from './stations'
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 type StationDrawerProps = {
   stationId: StationId | null
@@ -44,14 +47,58 @@ export default function StationDrawer({
   onClose,
   onSelectStation,
 }: StationDrawerProps) {
+  const panelRef = useRef<HTMLElement | null>(null)
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
+
+  // Move focus into the dialog when opened and restore focus on close.
+  useEffect(() => {
+    if (stationId) {
+      if (!previousFocusRef.current && document.activeElement instanceof HTMLElement) {
+        previousFocusRef.current = document.activeElement
+      }
+      const focusTarget = closeButtonRef.current ?? panelRef.current
+      focusTarget?.focus()
+      return
+    }
+
+    const toRestore = previousFocusRef.current
+    previousFocusRef.current = null
+    toRestore?.focus()
+  }, [stationId])
+
+  // Keyboard handling: Escape closes and Tab/Shift+Tab stays trapped inside the modal dialog.
   useEffect(() => {
     if (!stationId) return
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
         onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return
+
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      )
+      if (focusables.length === 0) {
+        e.preventDefault()
+        return
+      }
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement
+
+      if (e.shiftKey && (active === first || !panelRef.current.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !panelRef.current.contains(active))) {
+        e.preventDefault()
+        first.focus()
       }
     }
+
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [stationId, onClose])
@@ -85,15 +132,17 @@ export default function StationDrawer({
 
           {/* Slide-over panel */}
           <motion.aside
+            ref={panelRef}
             key="drawer-panel"
             role="dialog"
             aria-modal="true"
             aria-label={station.label}
+            tabIndex={-1}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-2xl flex-col border-l border-[var(--line)] bg-[var(--bg-base)]/95 shadow-2xl backdrop-blur-xl"
+            className="fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-2xl flex-col border-l border-[var(--line)] bg-[var(--bg-base)]/95 shadow-2xl backdrop-blur-xl outline-none"
           >
             {/* Sticky drawer header */}
             <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
@@ -133,6 +182,7 @@ export default function StationDrawer({
                   <ChevronRight size={16} />
                 </button>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={onClose}
                   aria-label="Close panel"

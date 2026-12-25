@@ -413,6 +413,6 @@ a[role='button']:active {
   padding-inline: 1rem;
 }
 
-.diorama-drawer-content .grid {
+.diorama-drawer-content #projects .grid {
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }

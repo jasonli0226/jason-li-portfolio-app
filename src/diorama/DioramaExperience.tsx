@@ -19,16 +19,19 @@ export default function DioramaExperience() {
 
   const handleSelectStation = useCallback((id: StationId) => {
     setActiveStation(id)
+    engineRef.current?.setDrawerOpen(true)
     engineRef.current?.focusStation(id)
   }, [])
 
   const handleCloseDrawer = useCallback(() => {
     setActiveStation(null)
+    engineRef.current?.setDrawerOpen(false)
     engineRef.current?.resetCamera()
   }, [])
 
   const handleResetCamera = useCallback(() => {
     setActiveStation(null)
+    engineRef.current?.setDrawerOpen(false)
     engineRef.current?.resetCamera()
   }, [])
 

@@ -49,10 +49,16 @@ export default function DioramaCanvas({
         if (!el) continue
         if (!pin.visible) {
           el.style.opacity = '0'
+          el.style.visibility = 'hidden'
           el.style.pointerEvents = 'none'
+          el.tabIndex = -1
+          el.setAttribute('aria-hidden', 'true')
         } else {
           el.style.opacity = '1'
+          el.style.visibility = 'visible'
           el.style.pointerEvents = 'auto'
+          el.tabIndex = 0
+          el.removeAttribute('aria-hidden')
           el.style.transform = `translate3d(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px, 0) translate(-50%, -100%)`
         }
       }
@@ -77,8 +83,9 @@ export default function DioramaCanvas({
     <div className="relative h-full w-full select-none overflow-hidden">
       <div
         ref={hostRef}
+        role="img"
         className="h-full w-full"
-        aria-label="Interactive 3D AI Lab Diorama"
+        aria-label="Interactive 3D AI Lab Diorama. Use the station dock buttons or press keys 1 through 6 to open portfolio sections."
       />
 
       {/* Projected 3D hotspot pins updated via direct DOM transforms at 60fps */}
@@ -94,10 +101,12 @@ export default function DioramaCanvas({
                 pinElsRef.current[station.id] = el
               }}
               type="button"
+              tabIndex={-1}
+              aria-hidden="true"
               onClick={() => onSelectStation(station.id)}
               onMouseEnter={() => onHoverStation(station.id)}
               onMouseLeave={() => onHoverStation(null)}
-              style={{ opacity: 0 }}
+              style={{ opacity: 0, visibility: 'hidden' }}
               className={
                 'absolute top-0 left-0 flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-semibold backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-150 will-change-transform ' +
                 (isActive || isHovered

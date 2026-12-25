@@ -65,6 +65,9 @@ export class DioramaEngine {
   private tween: CameraTween | null = null
   private rafId = 0
   private disposed = false
+  private tabHidden = false
+  private drawerPaused = false
+  private clockOffset = 0
 
   private downX = 0
   private downY = 0
@@ -94,7 +97,7 @@ export class DioramaEngine {
     try {
       this.renderer = new THREE.WebGLRenderer({
         antialias: true,
-        powerPreference: 'high-performance',
+        powerPreference: 'default',
       })
     } catch {
       this.callbacks.onWebGLError?.()
@@ -168,7 +171,8 @@ export class DioramaEngine {
     )
     this.keyLight.position.set(7.5, 11.5, 6.5)
     this.keyLight.castShadow = true
-    this.keyLight.shadow.mapSize.set(2048, 2048)
+    const shadowSize = Math.max(this.container.clientWidth, this.container.clientHeight) < 1024 ? 1024 : 2048
+    this.keyLight.shadow.mapSize.set(shadowSize, shadowSize)
     this.keyLight.shadow.camera.near = 1
     this.keyLight.shadow.camera.far = 30
     this.keyLight.shadow.camera.left = -6.5
@@ -296,11 +300,26 @@ export class DioramaEngine {
     dom.addEventListener('pointerup', onPointerUp)
     dom.addEventListener('pointerleave', onPointerLeave)
 
+    const onVisibilityChange = () => {
+      this.tabHidden = document.visibilityState === 'hidden'
+      if (this.tabHidden) {
+        this.clockOffset += this.clock.getElapsedTime()
+        this.clock.stop()
+        this.stopLoop()
+      } else {
+        this.clock.start()
+        this.ensureLoop()
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
     this.disposables.push(() => {
       dom.removeEventListener('pointermove', onPointerMove)
       dom.removeEventListener('pointerdown', onPointerDown)
       dom.removeEventListener('pointerup', onPointerUp)
       dom.removeEventListener('pointerleave', onPointerLeave)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     })
 
     if (typeof ResizeObserver !== 'undefined') {
@@ -343,15 +362,15 @@ export class DioramaEngine {
   public focusStation(id: StationId): void {
     if (!this.controls) return
     this.activeStation = id
-    const config = STATION_BY_ID[id]
     this.tween = {
       fromPos: this.camera.position.clone(),
-      toPos: new THREE.Vector3(...config.cameraPosition),
+      toPos: new THREE.Vector3(...STATION_BY_ID[id].cameraPosition),
       fromTarget: this.controls.target.clone(),
-      toTarget: new THREE.Vector3(...config.cameraTarget),
+      toTarget: new THREE.Vector3(...STATION_BY_ID[id].cameraTarget),
       startTime: performance.now(),
       duration: 720,
     }
+    this.ensureLoop()
   }
 
   public resetCamera(): void {
@@ -365,6 +384,14 @@ export class DioramaEngine {
       startTime: performance.now(),
       duration: 760,
     }
+    this.ensureLoop()
+  }
+
+  public setDrawerOpen(open: boolean): void {
+    this.drawerPaused = open
+    if (!open) {
+      this.ensureLoop()
+    }
   }
 
   public setHoveredStationExternal(id: StationId | null): void {
@@ -374,8 +401,16 @@ export class DioramaEngine {
   public applyTheme(theme: DioramaTheme): void {
     if (!this.scene) return
     const p = DIORAMA_PALETTES[theme]
-    this.scene.background = new THREE.Color(p.background)
-    this.scene.fog = new THREE.FogExp2(p.fog, 0.022)
+    if (this.scene.background instanceof THREE.Color) {
+      this.scene.background.setHex(p.background)
+    } else {
+      this.scene.background = new THREE.Color(p.background)
+    }
+    if (this.scene.fog instanceof THREE.FogExp2) {
+      this.scene.fog.color.setHex(p.fog)
+    } else {
+      this.scene.fog = new THREE.FogExp2(p.fog, 0.022)
+    }
     this.ambientLight.color.setHex(p.ambientColor)
     this.ambientLight.intensity = p.ambientIntensity
     this.hemiLight.color.setHex(p.hemiSky)
@@ -387,6 +422,9 @@ export class DioramaEngine {
     this.violetLight.intensity = p.violetFillIntensity
     this.lampLight.intensity = p.lampIntensity
     this.roomApplyTheme(theme)
+    if (this.rafId === 0 && this.renderer) {
+      this.renderer.render(this.scene, this.camera)
+    }
   }
 
   private handleResize(): void {
@@ -424,11 +462,24 @@ export class DioramaEngine {
     this.callbacks.onPinsUpdate(pins)
   }
 
-  private animate = (): void => {
-    if (this.disposed || !this.renderer || !this.scene || !this.controls) return
-    this.rafId = requestAnimationFrame(this.animate)
+  private stopLoop(): void {
+    if (this.rafId !== 0) {
+      cancelAnimationFrame(this.rafId)
+      this.rafId = 0
+    }
+  }
 
-    const elapsed = this.clock.getElapsedTime()
+  private ensureLoop(): void {
+    if (this.disposed || this.tabHidden || this.rafId !== 0) return
+    this.rafId = requestAnimationFrame(this.animate)
+  }
+
+  private animate = (): void => {
+    this.rafId = 0
+    if (this.disposed || !this.renderer || !this.scene || !this.controls) return
+    if (this.tabHidden) return
+
+    const elapsed = this.clockOffset + this.clock.getElapsedTime()
 
     if (this.tween) {
       const t = Math.min(1, (performance.now() - this.tween.startTime) / this.tween.duration)
@@ -460,6 +511,11 @@ export class DioramaEngine {
     this.controls.update()
     this.renderer.render(this.scene, this.camera)
     this.projectPins()
+
+    // Pause idle rendering once camera zoom completes while the modal drawer covers the scene.
+    if (!this.drawerPaused || this.tween !== null) {
+      this.rafId = requestAnimationFrame(this.animate)
+    }
   }
 
   public dispose(): void {

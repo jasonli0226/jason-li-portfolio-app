@@ -8,9 +8,15 @@ import {
 } from 'react'
 
 export type ViewMode = '3d' | 'classic'
-export type FallbackReason = 'reduced-motion' | 'no-webgl' | null
+export type FallbackReason =
+  | 'reduced-motion'
+  | 'no-webgl'
+  | 'mobile-viewport'
+  | 'save-data'
+  | null
 
 const VIEW_STORAGE_KEY = 'portfolio-view'
+const MIN_3D_DEFAULT_WIDTH = 768
 
 type ViewModeContextValue = {
   viewMode: ViewMode
@@ -23,7 +29,7 @@ type ViewModeContextValue = {
 const ViewModeContext = createContext<ViewModeContextValue | null>(null)
 
 export function detectWebGLSupport(): boolean {
-  if (typeof document === 'undefined') return true
+  if (typeof document === 'undefined') return false
   try {
     const canvas = document.createElement('canvas')
     const gl =
@@ -43,6 +49,14 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+export function prefersSaveData(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const conn = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection
+  return Boolean(conn?.saveData)
+}
+
 function getQueryViewOverride(): ViewMode | null {
   if (typeof window === 'undefined') return null
   const param = new URLSearchParams(window.location.search).get('view')
@@ -60,7 +74,8 @@ function getStoredViewMode(): ViewMode | null {
 }
 
 export function ViewModeProvider({ children }: { children: React.ReactNode }) {
-  const [viewMode, setViewModeState] = useState<ViewMode>('3d')
+  // Default to 'classic' during SSR/prerender so crawlers and no-JS clients receive full portfolio HTML.
+  const [viewMode, setViewModeState] = useState<ViewMode>('classic')
   const [webglSupported, setWebglSupported] = useState<boolean>(true)
   const [fallbackReason, setFallbackReason] = useState<FallbackReason>(null)
 
@@ -88,6 +103,18 @@ export function ViewModeProvider({ children }: { children: React.ReactNode }) {
 
     if (prefersReducedMotion()) {
       setFallbackReason('reduced-motion')
+      setViewModeState('classic')
+      return
+    }
+
+    if (prefersSaveData()) {
+      setFallbackReason('save-data')
+      setViewModeState('classic')
+      return
+    }
+
+    if (window.innerWidth < MIN_3D_DEFAULT_WIDTH) {
+      setFallbackReason('mobile-viewport')
       setViewModeState('classic')
       return
     }

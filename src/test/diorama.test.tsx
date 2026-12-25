@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ViewModeProvider, useViewMode } from '../context/ViewModeContext'
+import { dliCredential } from '../data/awards'
+import { profile } from '../data/profile'
 import DioramaHUD from '../diorama/DioramaHUD'
 import StationDrawer from '../diorama/StationDrawer'
+import type { StationId } from '../diorama/stations'
 import { STATIONS } from '../diorama/stations'
 
 function ViewModeProbe() {
@@ -23,6 +27,22 @@ function ViewModeProbe() {
   )
 }
 
+function DrawerHarness() {
+  const [open, setOpen] = useState<StationId | null>(null)
+  return (
+    <div>
+      <button type="button" onClick={() => setOpen('projects')}>
+        Open Projects
+      </button>
+      <StationDrawer
+        stationId={open}
+        onClose={() => setOpen(null)}
+        onSelectStation={setOpen}
+      />
+    </div>
+  )
+}
+
 describe('3D Diorama station config', () => {
   it('defines 6 unique stations with shortcuts 1-6', () => {
     expect(STATIONS).toHaveLength(6)
@@ -34,22 +54,31 @@ describe('3D Diorama station config', () => {
 })
 
 describe('ViewModeProvider', () => {
-  const originalGetContext = HTMLCanvasElement.prototype.getContext
   const originalMatchMedia = window.matchMedia
+  const originalInnerWidth = window.innerWidth
 
   beforeEach(() => {
     window.localStorage.clear()
     window.history.replaceState({}, '', '/')
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: 1280,
+    })
   })
 
   afterEach(() => {
-    HTMLCanvasElement.prototype.getContext = originalGetContext
     window.matchMedia = originalMatchMedia
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: originalInnerWidth,
+    })
     vi.restoreAllMocks()
   })
 
   it('falls back to classic when WebGL is unavailable', () => {
-    HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue(null)
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
     render(
       <ViewModeProvider>
         <ViewModeProbe />
@@ -60,10 +89,10 @@ describe('ViewModeProvider', () => {
     expect(screen.getByTestId('webgl').textContent).toBe('false')
   })
 
-  it('defaults to 3d when WebGL is available and persists manual toggle', () => {
-    HTMLCanvasElement.prototype.getContext = vi
-      .fn()
-      .mockReturnValue({})
+  it('switches to 3d on desktop when WebGL is available and persists manual toggle', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      {} as never,
+    )
     window.matchMedia = vi.fn().mockReturnValue({
       matches: false,
     })
@@ -80,10 +109,32 @@ describe('ViewModeProvider', () => {
     expect(window.localStorage.getItem('portfolio-view')).toBe('classic')
   })
 
+  it('stays in classic mode on mobile viewports (<768px) by default', () => {
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: 390,
+    })
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      {} as never,
+    )
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: false,
+    })
+
+    render(
+      <ViewModeProvider>
+        <ViewModeProbe />
+      </ViewModeProvider>,
+    )
+    expect(screen.getByTestId('mode').textContent).toBe('classic')
+    expect(screen.getByTestId('reason').textContent).toBe('mobile-viewport')
+  })
+
   it('falls back to classic when prefers-reduced-motion is enabled', () => {
-    HTMLCanvasElement.prototype.getContext = vi
-      .fn()
-      .mockReturnValue({})
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      {} as never,
+    )
     window.matchMedia = vi.fn().mockReturnValue({
       matches: true,
     })
@@ -114,12 +165,8 @@ describe('DioramaHUD', () => {
       />,
     )
 
-    expect(screen.getByText('LI KWAN HO JASON')).toBeInTheDocument()
-    expect(
-      screen.getByText(
-        'Certified Instructor, NVIDIA DLI: Fundamentals of Deep Learning',
-      ),
-    ).toBeInTheDocument()
+    expect(screen.getByText(profile.name)).toBeInTheDocument()
+    expect(screen.getByText(dliCredential)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Skills/i }))
     expect(onSelect).toHaveBeenCalledWith('skills')
@@ -130,22 +177,22 @@ describe('DioramaHUD', () => {
 })
 
 describe('StationDrawer', () => {
-  it('renders real project section content and closes on Escape', () => {
-    const onClose = vi.fn()
-    render(
-      <StationDrawer
-        stationId="projects"
-        onClose={onClose}
-        onSelectStation={vi.fn()}
-      />,
-    )
+  it('moves focus into the dialog, renders real project content, and restores focus on Escape', () => {
+    render(<DrawerHarness />)
+    const trigger = screen.getByRole('button', { name: 'Open Projects' })
+    trigger.focus()
+    expect(document.activeElement).toBe(trigger)
 
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    fireEvent.click(trigger)
+
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: /Clawix:/i }),
     ).toBeInTheDocument()
+    expect(dialog.contains(document.activeElement)).toBe(true)
 
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(document.activeElement).toBe(trigger)
   })
 })
