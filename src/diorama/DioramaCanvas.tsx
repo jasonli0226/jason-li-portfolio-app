@@ -125,6 +125,11 @@ export default function DioramaCanvas({
                 }}
               />
               <span>{station.shortLabel}</span>
+              {(isActive || isHovered) && (
+                <span className="border-l border-[var(--line)] pl-1.5 text-[10px] font-medium text-[var(--accent)]">
+                  {station.stat}
+                </span>
+              )}
             </button>
           )
         })}
